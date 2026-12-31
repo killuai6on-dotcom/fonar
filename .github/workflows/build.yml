@@ -1,0 +1,22 @@
+name: Build Switch NRO
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: make
+
+      - name: Upload NRO
+        uses: actions/upload-artifact@v4
+        with:
+          name: fonar-nro
+          path: fonar.nro
